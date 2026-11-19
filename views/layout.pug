@@ -1,7 +1,41 @@
 doctype html
-html
+html(lang='en')
   head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
     title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;1,400&display=swap')
+    link(rel='stylesheet' href='/stylesheets/style.css')
   body
-    block content
+    a.skip(href='#main') Skip to content
+    header
+      a.brand(href='/')
+        img(src='/images/logo.png' alt='Downtown Donuts home')
+      button#menu-button(aria-expanded='false' aria-controls='nav') Pages
+      nav#nav(aria-label='Main')
+        a(href='/' aria-current=page === 'home' ? 'page' : null) Home
+        a(href='/menu' aria-current=page === 'menu' ? 'page' : null) Our menu
+        a(href='/about' aria-current=page === 'about' ? 'page' : null) About us
+        a(href='/comments' aria-current=page === 'comments' ? 'page' : null) Comments
+    main#main(tabindex='-1')
+      block content
+    footer
+      .band.green.foot
+        section#order(tabindex='-1')
+          h2 Order online
+          a.button.outline(href='https://www.ubereats.com') UberEats
+          a.button.outline(href='https://www.doordash.com') DoorDash
+          a.button.outline(href='https://www.grubhub.com') GrubHub
+        section
+          h2 Stop in
+          address
+            | 123 Main Street, Downtown
+            br
+            | (555) 867-5309
+          p
+            | Mon to Fri, 6 AM to 6 PM
+            br
+            | Sat and Sun, 7 AM to 4 PM
+        img.foot-logo(src='/images/logo.png' alt='Downtown Donuts, since 1992')
+    script(src='/javascripts/nav.js')
+    block scripts
