@@ -11,4 +11,9 @@ router.get('/menu', (req, res) => {
   res.render('menu', { title: 'Our menu | Downtown Donuts', page: 'menu', menu });
 });
 
+router.get('/about', (req, res) => {
+  const years = new Date().getFullYear() - 1992;
+  res.render('about', { title: 'About us | Downtown Donuts', page: 'about', years });
+});
+
 module.exports = router;

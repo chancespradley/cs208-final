@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  section.band.green.intro
+    h1 About us
+    p Family-owned since 1992.
+  section.band.two.story
+    figure
+      canvas#year-donut(width='800' height='800' role='img' data-years=years aria-label=`A donut with ${years} sprinkles`)
+      figcaption #{years} years, #{years} sprinkles. We add one every year.
+    article
+      h2 It started with one fryer and an early alarm clock.
+      p In 1992 our family opened a small donut and coffee shop in the middle of downtown. The plan was simple: make everything by hand, open before the office lights come on, and learn people's names.
+      p The Classic Glazed came first. The rest of the case grew one idea at a time, and a lot of those ideas came from the people standing in line.
+      p Downtown has changed since then. We still start in the dark, we still glaze while it's warm, and there is still a seat for you by the window.
+      p.note *Placeholder Story written by AI (;
+      a.button(href='/comments') Share your own story
