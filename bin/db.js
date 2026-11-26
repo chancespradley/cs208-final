@@ -1,48 +1,35 @@
 // db.js
-const mysql = require('mysql2'); // Or your chosen database driver
+const mysql = require('mysql2');
 
-let connection = null; // This variable is 'closed over'
+let pool = null;
 
+// A pool reconnects by itself if the database stops and starts again
 function createDbConnection() {
-    if (!connection) {
-        connection = mysql.createConnection({
+    if (!pool) {
+        pool = mysql.createPool({
             host: 'localhost',
             user: 'root',
             password: '12345',
             database: 'cs208demo'
         });
-
-        connection.connect(err => {
-            if (err) {
-                console.error('Error connecting to database:', err);
-                // Handle error appropriately, e.g., exit process
-            } else {
-                console.log('Database connected!');
-            }
-        });
     }
-    console.log('Using existing database connection');
-    return connection;
+    return pool;
 }
 
-// Middleware to attach the connection to the request object
+// Middleware to attach the pool to the request object
 function dbMiddleware(req, res, next) {
     req.db = createDbConnection();
-    console.log(`DB middleware id: ${req.db.threadId}, called at: ${Date.now()}`);
     next();
 }
 
-// Function to close the connection (for graceful shutdown)
+// Close the pool (for graceful shutdown)
 function closeDbConnection() {
-    if (connection) {
-        connection.end(err => {
-            if (err) {
-                console.error('Error closing database connection:', err);
-            } else {
-                console.log('Database connection closed.');
-                connection = null; // Reset connection
-            }
+    if (pool) {
+        pool.end(err => {
+            if (err) console.error('Error closing database connection:', err);
+            else console.log('Database connection closed.');
         });
+        pool = null;
     }
 }
 
