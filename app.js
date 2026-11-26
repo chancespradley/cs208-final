@@ -1,8 +1,10 @@
 const express = require('express');
 const path = require('path');
 const createError = require('http-errors');
+const { dbMiddleware } = require('./bin/db');
 
 const indexRouter = require('./routes/index');
+const commentsRouter = require('./routes/comments');
 
 const app = express();
 
@@ -13,6 +15,7 @@ app.set('view engine', 'pug');
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
+app.use('/api/comments', dbMiddleware, commentsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
@@ -26,6 +29,7 @@ app.use(function(err, req, res, next) {
   const title = status === 404 ? 'We could not find that page' : 'Something went wrong';
   const message = status === 404 ? 'It may have moved, or the link may be wrong.' : 'Please try again in a minute.';
   res.status(status);
+  if (req.path.startsWith('/api/')) return res.json({ error: message });
   res.render('error', { title, message, page: '' });
 });
 
