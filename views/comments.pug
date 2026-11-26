@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  section.band.green.intro
+    h1 Customer comments
+    p Tell us what you had, and how it was.
+  section.band.two.talk
+    form#comment-form(novalidate)
+      h2 Leave a comment
+      label(for='name') Your name
+      input#name(name='name' autocomplete='name' aria-describedby='name-error')
+      p.error#name-error
+      label(for='message') Your comment
+      textarea#message(name='message' rows='6' aria-describedby='count message-error')
+      p#count 0 of 500 characters
+      p.error#message-error
+      button.button#submit Post comment
+      p#status(role='status')
+    div
+      h2 What people are saying
+      #list-message(role='status')
+      #list
+      nav.pager(aria-label='Comment pages')
+        button.button#newer Newer
+        span#page-text
+        button.button#older Older
+
+block scripts
+  script(src='/javascripts/comments.js')

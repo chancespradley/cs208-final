@@ -16,4 +16,8 @@ router.get('/about', (req, res) => {
   res.render('about', { title: 'About us | Downtown Donuts', page: 'about', years });
 });
 
+router.get('/comments', (req, res) => {
+  res.render('comments', { title: 'Comments | Downtown Donuts', page: 'comments' });
+});
+
 module.exports = router;
