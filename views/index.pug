@@ -1,5 +1,33 @@
 extends layout
 
 block content
+  section.hero
+    .scene#scene(role='img' aria-label='A giant donut rising like the sun behind the downtown skyline and our shop')
+      canvas#sun(width='600' height='600')
+      canvas#city(width='2400' height='520')
+    .hero-text
+      p#clock-text &nbsp;
+      h1.wordmark Downtown Donuts
+      p.since Since 1992
+      p.tagline Handmade donuts and locally roasted coffee, fresh with the sunrise.
+      .buttons
+        a.button.light(href='/menu') See the menu
+        a.button.outline(href='#order') Order online
   section.band
-    h1 Downtown Donuts
+    h2 Start with one of these
+    ul.favorites
+      each donut in favorites
+        li
+          canvas(width='200' height='200' data-type=donut.type aria-hidden='true')
+          div
+            h3 #{donut.name}, #[span.price $#{donut.price}]
+            p= donut.text
+    a.button(href='/menu') See all ten donuts
+  section.band.green
+    .teaser
+      h2 One family, one downtown, every morning.
+      p We have been rolling, frying, and glazing by hand since 1992. Pull up a chair and stay for a refill.
+      a.button.outline(href='/about') Read our story
+
+block scripts
+  script(src='/javascripts/clock.js')
