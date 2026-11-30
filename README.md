@@ -77,15 +77,13 @@ Comments show 10 per page, with Newer and Older buttons.
 | --- | --- |
 | The server or database is down | The page shows a friendly message and a Try again button for the list. Text in the form stays there. Error details only go to the server log. |
 | Only spaces | The server trims the text and asks for a name and a comment. |
-| 10,000 characters | The server rejects it and says the limit is 500. The name limit is 50. |
+| 10,000 characters | The server rejects it and says the limit is 500. The name limit is 50. Anything over 100 KB gets the same message. |
 | Fast double-clicks on Post | The button turns off after the first click, and extra clicks are ignored, so it posts once. |
 | HTML or script tags | The server removes tags, and the page only shows comments as plain text. |
 | A page number that doesn't exist | The server sends the closest real page. |
 
 ### Known problems
 
-- A comment over about 100 KB says the server isn't responding instead of saying
-  the comment is too long.
 - Normal text between `<` and `>` gets removed along with HTML tags.
 - The right end of the shop's awning looks cut off.
 - If a page of comments fails to load, Newer and Older stay off until Try again

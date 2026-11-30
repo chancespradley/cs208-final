@@ -29,6 +29,8 @@ app.use(function(err, req, res, next) {
   const title = status === 404 ? 'We could not find that page' : 'Something went wrong';
   const message = status === 404 ? 'It may have moved, or the link may be wrong.' : 'Please try again in a minute.';
   res.status(status);
+  // Express stops reading anything over 100 KB before our own length check runs
+  if (status === 413) return res.json({ errors: { message: 'Please keep your comment to 500 characters or fewer.' } });
   if (req.path.startsWith('/api/')) return res.json({ error: message });
   res.render('error', { title, message, page: '' });
 });
