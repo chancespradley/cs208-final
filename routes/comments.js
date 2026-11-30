@@ -5,10 +5,11 @@ const PER_PAGE = 10;
 const MAX_NAME = 50;
 const MAX_MESSAGE = 500;
 
-// Turn any input into text, remove HTML tags, and trim the ends
+// Turn any input into text, remove HTML tags, and trim the ends.
+// A tag has a letter, / or ! right after the <, so "2 < 3" is left alone.
 function clean(value) {
   if (typeof value !== 'string') return '';
-  return value.replace(/<[^>]*>/g, '').trim();
+  return value.replace(/<[a-z/!][^>]*>/gi, '').trim();
 }
 
 function serverError(res, err) {
