@@ -12,13 +12,13 @@ and post comments. It uses Express, Pug, MariaDB, and plain CSS and JavaScript.
 These steps are for a GitHub Codespace.
 
 1. Install MariaDB. You only need to do this once. When it asks, set the root
-   password to `12345` and answer `n` to unix_socket authentication.
+   password to `12345` and answer `n` to unix_socket authentication (and everything else).
 
    ```bash
    ./setup_scripts/install_db.sh
    ```
 
-2. Create the comments table:
+2. Create the comments table ( Use password `12345` from previous step ):
 
    ```bash
    sudo mysql -u root -p < ./setup_scripts/create_comments_table.sql
@@ -40,7 +40,7 @@ These steps are for a GitHub Codespace.
 
 If comments won't load, check that the database is on with
 `sudo service mariadb status`. Start it with `sudo service mariadb start`. The
-database login is in `bin/db.js`.
+database login is in `bin/db.js`. Also you can re run `./setup_scripts/install_db.sh` and try to change root's password back to `12345` if permission is denied.
 
 ## Design Decisions
 
