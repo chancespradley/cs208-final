@@ -50,7 +50,7 @@ nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .scene { position: relative; height: clamp(250px, 46vh, 460px); overflow: hidden; container-type: size; border-bottom: 3px solid var(--saffron); }
 .scene canvas { --u: min(100cqh / 520, 100cqw / 620); position: absolute; left: 50%; }
 #city { bottom: 0; width: calc(2400 * var(--u)); translate: -50%; }
-#sun { --x: -230; --y: -90; top: 100%; width: calc(300 * var(--u)); translate: calc(-50% + var(--x) * var(--u)) calc(-50% + var(--y) * var(--u)); transition: translate .7s ease-out; }
+#sun { --x: -230; --y: -90; top: 100%; width: calc(300 * var(--u)); translate: calc(-50% + var(--x) * var(--u)) calc(-50% + var(--y) * var(--u)); }
 
 .hero-text { padding: 20px 16px 0; }
 .wordmark { font: 400 clamp(60px, 12vw, 150px)/1 Italianno, cursive; margin-top: 10px; }
