@@ -67,6 +67,7 @@ nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .teaser p { margin-bottom: 28px; }
 
 /* Menu */
+.pdf-links { justify-content: flex-start; margin-top: 24px; }
 .donuts { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(32px, 6vw, 80px); }
 .donuts li { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; }
 .donuts canvas { width: 100%; }

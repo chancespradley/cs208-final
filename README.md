@@ -52,6 +52,8 @@ time, and the text below it shows if the shop is open.
 
 PDFs are hard to read on a phone so I made the menu in
 `data/menu.js`, so prices only need to be changed in one place.
+The PDF can still be viewed or downloaded from the menu page. If prices change,
+replace the PDF in `public/files` too.
 
 The donut on the about page has one sprinkle for each year since 1992. It shows the shop's history and updates itself.
 
