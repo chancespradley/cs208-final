@@ -116,6 +116,7 @@ function drawCity() {
     c.fillStyle = x % 60 === 0 ? saffron : green;
     c.fillRect(x, 446, 30, 26);
   }
+  c.strokeRect(1080, 446, 240, 26);
   c.fillStyle = saffron;
   c.fillRect(1106, 484, 114, 28);
   box(c, 1246, 478, 40, 42);

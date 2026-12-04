@@ -85,7 +85,6 @@ Comments show 10 per page, with Newer and Older buttons.
 ### Known problems
 
 - Text typed like a tag, such as `<yum>`, gets removed.
-- The right end of the shop's awning looks cut off.
 - If a page of comments fails to load, Newer and Older stay off until Try again
   works.
 
