@@ -85,8 +85,6 @@ Comments show 10 per page, with Newer and Older buttons.
 ### Known problems
 
 - Text typed like a tag, such as `<yum>`, gets removed.
-- If a page of comments fails to load, Newer and Older stay off until Try again
-  works.
 
 ## Challenges & Learnings
 

@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let currentPage = 1;
+let currentPage = 1, lastPage = 1;
 
 // time is in seconds, set by the database
 function timeAgo(time) {
@@ -20,6 +20,7 @@ async function loadComments(page) {
     if (!response.ok) throw new Error('Could not load comments');
     const { comments, page: shown, totalPages } = await response.json();
     currentPage = shown;
+    lastPage = totalPages;
     $('list').replaceChildren();
     for (const c of comments) {
       const item = document.createElement('article');
@@ -34,13 +35,14 @@ async function loadComments(page) {
     }
     $('list-message').textContent = comments.length ? '' : 'No comments yet. Be the first!';
     $('page-text').textContent = `Page ${shown} of ${totalPages}`;
-    $('newer').disabled = shown === 1;
-    $('older').disabled = shown === totalPages;
   } catch {
     $('list-message').className = 'alert';
     $('list-message').innerHTML = `<p>We can't load comments right now. Please try again in a minute.</p><button class="button">Try again</button>`;
     $('list-message').querySelector('button').onclick = () => loadComments(page);
   }
+  // Turn the buttons back on whether loading worked or not
+  $('newer').disabled = currentPage === 1;
+  $('older').disabled = currentPage === lastPage;
 }
 
 function showError(field, text) {
